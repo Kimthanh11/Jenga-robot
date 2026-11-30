@@ -1,0 +1,432 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="fr3_craft_hand_jenga">
+  <compiler angle="radian" meshdir="" />
+  <visual>
+    <global offwidth="1920" offheight="1080" />
+    <quality shadowsize="0" offsamples="8" />
+    <map znear="0.001" zfar="10" />
+  </visual>
+  <option gravity="0 0 -9.81" timestep="0.002" iterations="200" solver="Newton" integrator="implicitfast" cone="elliptic" impratio="5" />
+  <default>
+    <joint armature="0.01" />
+    <default class="hand">
+      <geom type="mesh" xyaxes="1 0 0 0 0 1" rgba="0.54 0.55 0.55 1" />
+    </default>
+    <default class="jenga">
+      <geom density="650" margin="0.0005" gap="0.0005" />
+    </default>
+    <default class="fr3v2">
+      <joint damping="0.21" armature="0.195" frictionloss="1.137" />
+      <position inheritrange="1" />
+      <default class="visual">
+        <geom type="mesh" group="2" contype="0" conaffinity="0" />
+      </default>
+      <default class="collision">
+        <geom type="mesh" group="3" mass="0" density="0" />
+      </default>
+      <site size="0.001" rgba="0.5 0.5 0.5 0.3" group="4" />
+    </default>
+  </default>
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" width="2048" height="2048" rgb1="0.1 0.2 0.3" rgb2="0.2 0.3 0.4" />
+    <material name="grid" texture="grid" texrepeat="8 8" reflectance="0.2" />
+    <texture name="tennis" type="2d" builtin="flat" width="512" height="512" rgb1="1.0 1.0 0.0" rgb2="1.0 1.0 0.0" />
+    <material name="tennis" texture="tennis" texuniform="true" reflectance="0.05" />
+    <mesh name="base" file="D:\Darmstadt\Semester_3\integrated robot\jenga\Jenga-robot\craft-hand\meshes\base.stl" scale="0.001 0.001 0.001" />
+    <mesh name="index1" file="D:\Darmstadt\Semester_3\integrated robot\jenga\Jenga-robot\craft-hand\meshes\index1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="index2" file="D:\Darmstadt\Semester_3\integrated robot\jenga\Jenga-robot\craft-hand\meshes\index2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="index3" file="D:\Darmstadt\Semester_3\integrated robot\jenga\Jenga-robot\craft-hand\meshes\index3.stl" scale="0.001 0.001 0.001" />
+    <mesh name="index4" file="D:\Darmstadt\Semester_3\integrated robot\jenga\Jenga-robot\craft-hand\meshes\index4.stl" scale="0.001 0.001 0.001" />
+    <mesh name="middle1" file="D:\Darmstadt\Semester_3\integrated robot\jenga\Jenga-robot\craft-hand\meshes\middle1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="middle2" file="D:\Darmstadt\Semester_3\integrated robot\jenga\Jenga-robot\craft-hand\meshes\middle2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="middle3" file="D:\Darmstadt\Semester_3\integrated robot\jenga\Jenga-robot\craft-hand\meshes\middle3.stl" scale="0.001 0.001 0.001" />
+    <mesh name="middle4" file="D:\Darmstadt\Semester_3\integrated robot\jenga\Jenga-robot\craft-hand\meshes\middle4.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ring1" file="D:\Darmstadt\Semester_3\integrated robot\jenga\Jenga-robot\craft-hand\meshes\ring1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ring2" file="D:\Darmstadt\Semester_3\integrated robot\jenga\Jenga-robot\craft-hand\meshes\ring2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ring3" file="D:\Darmstadt\Semester_3\integrated robot\jenga\Jenga-robot\craft-hand\meshes\ring3.stl" scale="0.001 0.001 0.001" />
+    <mesh name="ring4" file="D:\Darmstadt\Semester_3\integrated robot\jenga\Jenga-robot\craft-hand\meshes\ring4.stl" scale="0.001 0.001 0.001" />
+    <mesh name="pinky1" file="D:\Darmstadt\Semester_3\integrated robot\jenga\Jenga-robot\craft-hand\meshes\pinky1.stl" scale="0.001 0.001 0.001" />
+    <mesh name="pinky2" file="D:\Darmstadt\Semester_3\integrated robot\jenga\Jenga-robot\craft-hand\meshes\pinky2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="pinky3" file="D:\Darmstadt\Semester_3\integrated robot\jenga\Jenga-robot\craft-hand\meshes\pinky3.stl" scale="0.001 0.001 0.001" />
+    <mesh name="pinky4" file="D:\Darmstadt\Semester_3\integrated robot\jenga\Jenga-robot\craft-hand\meshes\pinky4.stl" scale="0.001 0.001 0.001" />
+    <mesh name="thumbmcp" file="D:\Darmstadt\Semester_3\integrated robot\jenga\Jenga-robot\craft-hand\meshes\ThumbMCP.stl" scale="0.001 0.001 0.001" />
+    <mesh name="thumb2" file="D:\Darmstadt\Semester_3\integrated robot\jenga\Jenga-robot\craft-hand\meshes\thumb2.stl" scale="0.001 0.001 0.001" />
+    <mesh name="thumb3" file="D:\Darmstadt\Semester_3\integrated robot\jenga\Jenga-robot\craft-hand\meshes\thumb3.stl" scale="0.001 0.001 0.001" />
+    <mesh name="thumb4" file="D:\Darmstadt\Semester_3\integrated robot\jenga\Jenga-robot\craft-hand\meshes\thumb4.stl" scale="0.001 0.001 0.001" />
+    <material name="black" rgba=".2 .2 .2 1" />
+    <material name="white" rgba="1 1 1 1" />
+    <material name="red" rgba="1 0.072272 0.039546 1" />
+    <material name="gray" rgba="0.863156 0.863156 0.863157 1" />
+    <material name="button_green" rgba="0.102241 0.571125 0.102242 1" />
+    <material name="button_red" rgba="0.520996 0.008023 0.013702 1" />
+    <material name="button_blue" rgba="0.024157 0.445201 0.737911 1" />
+    <mesh file="D:\Darmstadt\Semester_3\integrated robot\jenga\mujoco_menagerie\franka_fr3_v2\assets\link0_0.obj" />
+    <mesh file="D:\Darmstadt\Semester_3\integrated robot\jenga\mujoco_menagerie\franka_fr3_v2\assets\link0_1.obj" />
+    <mesh file="D:\Darmstadt\Semester_3\integrated robot\jenga\mujoco_menagerie\franka_fr3_v2\assets\link0_2.obj" />
+    <mesh file="D:\Darmstadt\Semester_3\integrated robot\jenga\mujoco_menagerie\franka_fr3_v2\assets\link0_3.obj" />
+    <mesh file="D:\Darmstadt\Semester_3\integrated robot\jenga\mujoco_menagerie\franka_fr3_v2\assets\link0_4.obj" />
+    <mesh file="D:\Darmstadt\Semester_3\integrated robot\jenga\mujoco_menagerie\franka_fr3_v2\assets\link0_5.obj" />
+    <mesh file="D:\Darmstadt\Semester_3\integrated robot\jenga\mujoco_menagerie\franka_fr3_v2\assets\link1_3.obj" />
+    <mesh file="D:\Darmstadt\Semester_3\integrated robot\jenga\mujoco_menagerie\franka_fr3_v2\assets\link2_3.obj" />
+    <mesh file="D:\Darmstadt\Semester_3\integrated robot\jenga\mujoco_menagerie\franka_fr3_v2\assets\link3_3.obj" />
+    <mesh file="D:\Darmstadt\Semester_3\integrated robot\jenga\mujoco_menagerie\franka_fr3_v2\assets\link4_3.obj" />
+    <mesh file="D:\Darmstadt\Semester_3\integrated robot\jenga\mujoco_menagerie\franka_fr3_v2\assets\link5_3.obj" />
+    <mesh file="D:\Darmstadt\Semester_3\integrated robot\jenga\mujoco_menagerie\franka_fr3_v2\assets\link5_4.obj" />
+    <mesh file="D:\Darmstadt\Semester_3\integrated robot\jenga\mujoco_menagerie\franka_fr3_v2\assets\link6_0.obj" />
+    <mesh file="D:\Darmstadt\Semester_3\integrated robot\jenga\mujoco_menagerie\franka_fr3_v2\assets\link6_1.obj" />
+    <mesh file="D:\Darmstadt\Semester_3\integrated robot\jenga\mujoco_menagerie\franka_fr3_v2\assets\link6_2.obj" />
+    <mesh file="D:\Darmstadt\Semester_3\integrated robot\jenga\mujoco_menagerie\franka_fr3_v2\assets\link6_3.obj" />
+    <mesh file="D:\Darmstadt\Semester_3\integrated robot\jenga\mujoco_menagerie\franka_fr3_v2\assets\link6_4.obj" />
+    <mesh file="D:\Darmstadt\Semester_3\integrated robot\jenga\mujoco_menagerie\franka_fr3_v2\assets\link6_5.obj" />
+    <mesh file="D:\Darmstadt\Semester_3\integrated robot\jenga\mujoco_menagerie\franka_fr3_v2\assets\link6_6.obj" />
+    <mesh file="D:\Darmstadt\Semester_3\integrated robot\jenga\mujoco_menagerie\franka_fr3_v2\assets\link6_7.obj" />
+    <mesh file="D:\Darmstadt\Semester_3\integrated robot\jenga\mujoco_menagerie\franka_fr3_v2\assets\link6_8.obj" />
+    <mesh file="D:\Darmstadt\Semester_3\integrated robot\jenga\mujoco_menagerie\franka_fr3_v2\assets\link6_9.obj" />
+    <mesh file="D:\Darmstadt\Semester_3\integrated robot\jenga\mujoco_menagerie\franka_fr3_v2\assets\link7_0.obj" />
+    <mesh file="D:\Darmstadt\Semester_3\integrated robot\jenga\mujoco_menagerie\franka_fr3_v2\assets\link7_1.obj" />
+    <mesh file="D:\Darmstadt\Semester_3\integrated robot\jenga\mujoco_menagerie\franka_fr3_v2\assets\link7_2.obj" />
+    <mesh file="D:\Darmstadt\Semester_3\integrated robot\jenga\mujoco_menagerie\franka_fr3_v2\assets\link7_3.obj" />
+    <mesh file="D:\Darmstadt\Semester_3\integrated robot\jenga\mujoco_menagerie\franka_fr3_v2\assets\link7_4.obj" />
+    <mesh file="D:\Darmstadt\Semester_3\integrated robot\jenga\mujoco_menagerie\franka_fr3_v2\assets\link7_5.obj" />
+    <mesh file="D:\Darmstadt\Semester_3\integrated robot\jenga\mujoco_menagerie\franka_fr3_v2\assets\link7_6.obj" />
+    <mesh name="link0_coll" file="D:\Darmstadt\Semester_3\integrated robot\jenga\mujoco_menagerie\franka_fr3_v2\assets\link0.stl" />
+    <mesh name="link1_coll" file="D:\Darmstadt\Semester_3\integrated robot\jenga\mujoco_menagerie\franka_fr3_v2\assets\link1.stl" />
+    <mesh name="link2_coll" file="D:\Darmstadt\Semester_3\integrated robot\jenga\mujoco_menagerie\franka_fr3_v2\assets\link2.stl" />
+    <mesh name="link3_coll" file="D:\Darmstadt\Semester_3\integrated robot\jenga\mujoco_menagerie\franka_fr3_v2\assets\link3.stl" />
+    <mesh name="link4_coll" file="D:\Darmstadt\Semester_3\integrated robot\jenga\mujoco_menagerie\franka_fr3_v2\assets\link4.stl" />
+    <mesh name="link5_coll" file="D:\Darmstadt\Semester_3\integrated robot\jenga\mujoco_menagerie\franka_fr3_v2\assets\link5.stl" />
+    <mesh name="link6_coll" file="D:\Darmstadt\Semester_3\integrated robot\jenga\mujoco_menagerie\franka_fr3_v2\assets\link6.stl" />
+    <mesh name="link7_coll" file="D:\Darmstadt\Semester_3\integrated robot\jenga\mujoco_menagerie\franka_fr3_v2\assets\link7.stl" />
+  </asset>
+  <worldbody>
+    <light diffuse=".5 .5 .5" pos="0 0 4" dir="0 0 -1" />
+    <geom name="floor" type="plane" size="0.5 0.5 0.01" rgba="0.9 0.9 0.9 1" material="grid" />
+    <body name="b1_1" pos="-0.0505 0 0.0155" euler="0 0 0">
+      <joint type="free" />
+      <geom type="box" size="0.025 0.075 0.015" rgba="0.68 0.85 0.90 1" friction="0.32 0.04 0.001" />
+    </body>
+    <body name="b1_2" pos="0 0 0.0155" euler="0 0 0">
+      <joint type="free" />
+      <geom type="box" size="0.025 0.075 0.015" rgba="0.68 0.85 0.90 1" friction="0.32 0.04 0.001" />
+    </body>
+    <body name="b1_3" pos="0.0505 0 0.0155" euler="0 0 0">
+      <joint type="free" />
+      <geom type="box" size="0.025 0.075 0.015" rgba="0.68 0.85 0.90 1" friction="0.32 0.04 0.001" />
+    </body>
+    <body name="b2_1" pos="0 0.0505 0.046" euler="0 0 1.57079632679">
+      <joint type="free" />
+      <geom type="box" size="0.025 0.075 0.015" rgba="0.68 0.85 0.90 1" friction="0.32 0.04 0.001" />
+    </body>
+    <body name="b2_2" pos="0 0 0.046" euler="0 0 1.57079632679">
+      <joint type="free" />
+      <geom type="box" size="0.025 0.075 0.015" rgba="0.68 0.85 0.90 1" friction="0.32 0.04 0.001" />
+    </body>
+    <body name="b2_3" pos="0 -0.0505 0.046" euler="0 0 1.57079632679">
+      <joint type="free" />
+      <geom type="box" size="0.025 0.075 0.015" rgba="0.68 0.85 0.90 1" friction="0.32 0.04 0.001" />
+    </body>
+    <body name="b3_1" pos="-0.0505 0 0.0765" euler="0 0 0">
+      <joint type="free" />
+      <geom type="box" size="0.025 0.075 0.015" rgba="0.68 0.85 0.90 1" friction="0.32 0.04 0.001" />
+    </body>
+    <body name="b3_2" pos="0 0 0.0765" euler="0 0 0">
+      <joint type="free" />
+      <geom type="box" size="0.025 0.075 0.015" rgba="0.68 0.85 0.90 1" friction="0.32 0.04 0.001" />
+    </body>
+    <body name="b3_3" pos="0.0505 0 0.0765" euler="0 0 0">
+      <joint type="free" />
+      <geom type="box" size="0.025 0.075 0.015" rgba="0.68 0.85 0.90 1" friction="0.32 0.04 0.001" />
+    </body>
+    <body name="b4_1" pos="0 0.0505 0.107" euler="0 0 1.57079632679">
+      <joint type="free" />
+      <geom type="box" size="0.025 0.075 0.015" rgba="0.68 0.85 0.90 1" friction="0.32 0.04 0.001" />
+    </body>
+    <body name="b4_2" pos="0 0 0.107" euler="0 0 1.57079632679">
+      <joint type="free" />
+      <geom type="box" size="0.025 0.075 0.015" rgba="0.68 0.85 0.90 1" friction="0.32 0.04 0.001" />
+    </body>
+    <body name="b4_3" pos="0 -0.0505 0.107" euler="0 0 1.57079632679">
+      <joint type="free" />
+      <geom type="box" size="0.025 0.075 0.015" rgba="0.68 0.85 0.90 1" friction="0.32 0.04 0.001" />
+    </body>
+    <body name="b5_1" pos="-0.0505 0 0.1375" euler="0 0 0">
+      <joint type="free" />
+      <geom type="box" size="0.025 0.075 0.015" rgba="0.68 0.85 0.90 1" friction="0.32 0.04 0.001" />
+    </body>
+    <body name="b5_2" pos="0 0 0.1375" euler="0 0 0">
+      <joint type="free" />
+      <geom type="box" size="0.025 0.075 0.015" rgba="0.68 0.85 0.90 1" friction="0.32 0.04 0.001" />
+    </body>
+    <body name="b5_3" pos="0.0505 0 0.1375" euler="0 0 0">
+      <joint type="free" />
+      <geom type="box" size="0.025 0.075 0.015" rgba="0.68 0.85 0.90 1" friction="0.32 0.04 0.001" />
+    </body>
+    <body name="b6_1" pos="0 0.0505 0.168" euler="0 0 1.57079632679">
+      <joint type="free" />
+      <geom type="box" size="0.025 0.075 0.015" rgba="0.68 0.85 0.90 1" friction="0.32 0.04 0.001" />
+    </body>
+    <body name="b6_2" pos="0 0 0.168" euler="0 0 1.57079632679">
+      <joint type="free" />
+      <geom type="box" size="0.025 0.075 0.015" rgba="0.68 0.85 0.90 1" friction="0.32 0.04 0.001" />
+    </body>
+    <body name="b6_3" pos="0 -0.0505 0.168" euler="0 0 1.57079632679">
+      <joint type="free" />
+      <geom type="box" size="0.025 0.075 0.015" rgba="0.68 0.85 0.90 1" friction="0.32 0.04 0.001" />
+    </body>
+    <body name="b7_1" pos="-0.0505 0 0.1985" euler="0 0 0">
+      <joint type="free" />
+      <geom type="box" size="0.025 0.075 0.015" rgba="0.68 0.85 0.90 1" friction="0.32 0.04 0.001" />
+    </body>
+    <body name="b7_2" pos="0 0 0.1985" euler="0 0 0">
+      <joint type="free" />
+      <geom type="box" size="0.025 0.075 0.015" rgba="0.68 0.85 0.90 1" friction="0.32 0.04 0.001" />
+    </body>
+    <body name="b7_3" pos="0.0505 0 0.1985" euler="0 0 0">
+      <joint type="free" />
+      <geom type="box" size="0.025 0.075 0.015" rgba="0.68 0.85 0.90 1" friction="0.32 0.04 0.001" />
+    </body>
+    <body name="b8_1" pos="0 0.0505 0.229" euler="0 0 1.57079632679">
+      <joint type="free" />
+      <geom type="box" size="0.025 0.075 0.015" rgba="0.68 0.85 0.90 1" friction="0.32 0.04 0.001" />
+    </body>
+    <body name="b8_2" pos="0 0 0.229" euler="0 0 1.57079632679">
+      <joint type="free" />
+      <geom type="box" size="0.025 0.075 0.015" rgba="0.68 0.85 0.90 1" friction="0.32 0.04 0.001" />
+    </body>
+    <body name="b8_3" pos="0 -0.0505 0.229" euler="0 0 1.57079632679">
+      <joint type="free" />
+      <geom type="box" size="0.025 0.075 0.015" rgba="0.68 0.85 0.90 1" friction="0.32 0.04 0.001" />
+    </body>
+    <body name="b9_1" pos="-0.0505 0 0.2595" euler="0 0 0">
+      <joint type="free" />
+      <geom type="box" size="0.025 0.075 0.015" rgba="0.68 0.85 0.90 1" friction="0.32 0.04 0.001" />
+    </body>
+    <body name="b9_2" pos="0 0 0.2595" euler="0 0 0">
+      <joint type="free" />
+      <geom type="box" size="0.025 0.075 0.015" rgba="0.68 0.85 0.90 1" friction="0.32 0.04 0.001" />
+    </body>
+    <body name="b9_3" pos="0.0505 0 0.2595" euler="0 0 0">
+      <joint type="free" />
+      <geom type="box" size="0.025 0.075 0.015" rgba="0.68 0.85 0.90 1" friction="0.32 0.04 0.001" />
+    </body>
+    <body name="fr3_mount" childclass="fr3v2" pos="0 -0.6 0" quat="0.70710678 0 0 0.70710678">
+      <body name="fr3v2_link0">
+        <geom mesh="link0_0" material="black" class="visual" />
+        <geom mesh="link0_1" material="white" class="visual" />
+        <geom mesh="link0_2" material="white" class="visual" />
+        <geom mesh="link0_3" material="white" class="visual" />
+        <geom mesh="link0_4" material="white" class="visual" />
+        <geom mesh="link0_5" material="red" class="visual" />
+        <geom name="fr3v2_link0_collision" mesh="link0_coll" class="collision" />
+        <inertial pos="-0.0172 0.0004 0.0745" quat="0.661377 -0.250161 -0.250161 0.661377" mass="3.85" diaginertia="0.0115 0.0107656 0.00673444" />
+        <body name="fr3v2_link1" pos="0 0 0.333">
+          <inertial pos="-0.00458 0.027016 -0.0618" quat="0.989811 0.110789 0.00992127 0.0888923" mass="2.4377" diaginertia="0.0233003 0.0222611 0.00463865" />
+          <joint name="fr3v2_joint1" pos="0 0 0" axis="0 0 1" range="-2.9007 2.9007" damping="0.003" frictionloss="0.2" />
+          <geom name="fr3v2_link1_collision" class="collision" mesh="link1_coll" />
+          <geom mesh="link1_3" material="white" class="visual" />
+          <body name="fr3v2_link2" quat="0.707107 -0.707107 0 0">
+            <inertial pos="-0.003473 -0.168509 -0.010479" quat="0.644329 0.758803 -0.0323054 0.0895283" mass="2.2375" diaginertia="0.0192001 0.0173406 0.0052593" />
+            <joint name="fr3v2_joint2" pos="0 0 0" axis="0 0 1" range="-1.8361 1.8361" damping="0.003" frictionloss="0.2" />
+            <geom name="fr3v2_link2_collision" class="collision" mesh="link2_coll" />
+            <geom mesh="link2_3" material="white" class="visual" />
+            <body name="fr3v2_link3" pos="0 -0.316 0" quat="0.707107 0.707107 0 0">
+              <inertial pos="0.092968 0.01801 0.033533" quat="0.877348 -0.0280595 -0.265819 0.398514" mass="2.18579" diaginertia="0.0146052 0.0104212 0.00447362" />
+              <joint name="fr3v2_joint3" pos="0 0 0" axis="0 0 1" range="-2.9007 2.9007" damping="0.003" frictionloss="0.2" />
+              <geom name="fr3v2_link3_collision" class="collision" mesh="link3_coll" />
+              <geom mesh="link3_3" material="white" class="visual" />
+              <body name="fr3v2_link4" pos="0.0825 0 0" quat="0.707107 0.707107 0 0">
+                <inertial pos="-0.068745 0.092947 0.011195" quat="0.725019 0.567552 -0.379628 -0.0900828" mass="2.17587" diaginertia="0.0126388 0.00973606 0.00442618" />
+                <joint name="fr3v2_joint4" pos="0 0 0" axis="0 0 1" range="-3.0770 -0.1169" damping="0.003" frictionloss="0.2" />
+                <geom name="fr3v2_link4_collision" class="collision" mesh="link4_coll" />
+                <geom mesh="link4_3" material="white" class="visual" />
+                <body name="fr3v2_link5" pos="-0.0825 0.384 0" quat="0.707107 -0.707107 0 0">
+                  <inertial pos="-0.004197 0.010257 -0.058103" quat="0.993747 -0.0901363 0.0101557 0.0651102" mass="2.17482" diaginertia="0.0318998 0.0305191 0.0038801" />
+                  <joint name="fr3v2_joint5" pos="0 0 0" axis="0 0 1" range="-2.8763 2.8763" damping="0.003" frictionloss="0.2" />
+                  <geom name="fr3v2_link5_collision" class="collision" mesh="link5_coll" />
+                  <geom mesh="link5_3" material="white" class="visual" />
+                  <body name="fr3v2_link6" quat="0.707107 0.707107 0 0">
+                    <inertial pos="0.070958 -0.014137 -0.035324" quat="-0.141552 0.574736 0.130817 0.795317" mass="1.56762" diaginertia="0.0047496 0.0041461 0.0024043" />
+                    <joint name="fr3v2_joint6" pos="0 0 0" axis="0 0 1" range="0.4398 4.6216" damping="0.003" frictionloss="0.2" />
+                    <geom name="fr3v2_link6_collision" class="collision" mesh="link6_coll" />
+                    <geom mesh="link6_0" material="gray" class="visual" />
+                    <geom mesh="link6_1" material="white" class="visual" />
+                    <geom mesh="link6_2" material="white" class="visual" />
+                    <geom mesh="link6_3" material="gray" class="visual" />
+                    <geom mesh="link6_4" material="button_red" class="visual" />
+                    <geom mesh="link6_5" material="button_red" class="visual" />
+                    <geom mesh="link6_6" material="black" class="visual" />
+                    <geom mesh="link6_7" material="white" class="visual" />
+                    <geom mesh="link6_8" material="button_red" class="visual" />
+                    <geom mesh="link6_9" material="white" class="visual" />
+                    <body name="fr3v2_link7" pos="0.088 0 0" quat="0.707107 0.707107 0 0">
+                      <inertial pos="0.008204 0.001156 0.061016" quat="0.70836 0.00347393 0.0424735 0.704564" mass="0.682876" diaginertia="0.00110022 0.000899844 0.000699938" />
+                      <joint name="fr3v2_joint7" pos="0 0 0" axis="0 0 1" range="-3.0508 3.0508" damping="0.003" frictionloss="0.2" />
+                      <geom name="fr3v2_link7_collision" class="collision" mesh="link7_coll" />
+                      <geom mesh="link7_0" material="white" class="visual" />
+                      <geom mesh="link7_1" material="white" class="visual" />
+                      <geom mesh="link7_2" material="white" class="visual" />
+                      <geom mesh="link7_3" material="white" class="visual" />
+                      <geom mesh="link7_4" material="white" class="visual" />
+                      <geom mesh="link7_5" material="white" class="visual" />
+                      <geom mesh="link7_6" material="white" class="visual" />
+                      <body name="fr3v2_link8" pos="0 0 0.107">
+                        <body name="hand_mount"
+                          pos="-0.02265583 -0.07742576 0.14872228"
+                          euler="3.14 0 0">
+
+                        <body name="base"
+                              pos="0 0 0"
+                              quat="1 0 0 0"
+                              childclass="hand">
+                          <geom mesh="base" />
+                          <body name="index1">
+                            <joint name="index_1" pos="-0.008969 -0.092739 -0.068253" axis="0 1 0" limited="true" range="-0.174532925199 0.785398163397" />
+                            <geom mesh="index1" />
+                            <body name="index2">
+                              <joint name="index_2" pos="-0.0139 -0.0821 -0.0862" axis="-1 0 0" limited="true" range="0 2.09439510239" />
+                              <geom mesh="index2" />
+                              <body name="index3">
+                                <joint name="index_3" pos="-0.016077 -0.086888 -0.131325" axis="-1 0 0" limited="true" range="0 1.91986217719" />
+                                <geom mesh="index3" />
+                                <body name="index4">
+                                  <joint name="index_4" pos="-0.0161 -0.0869 -0.1547" axis="-1 0 0" limited="true" range="0 1.91986217719" />
+                                  <geom mesh="index4" />
+                                  <site name="index_tip" pos="0 -0.012 -0.015" size="0.001" />
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                          <body name="middle1">
+                            <joint name="middle_1" pos="0.012 -0.0927 -0.0783" axis="0 1 0" limited="true" range="-0.785398163397 0.785398163397" />
+                            <geom mesh="middle1" />
+                            <body name="middle2">
+                              <joint name="middle_2" pos="0.0085 -0.0821 -0.0962" axis="-1 0 0" limited="true" range="0 1.57079632679" />
+                              <geom mesh="middle2" />
+                              <body name="middle3">
+                                <joint name="middle_3" pos="0.0107 -0.0859 -0.142" axis="-1 0 0" limited="true" range="0 1.91986217719" />
+                                <geom mesh="middle3" />
+                                <body name="middle4">
+                                  <joint name="middle_4" pos="0.0107 -0.0859 -0.164" axis="-1 0 0" limited="true" range="0 1.91986217719" />
+                                  <geom mesh="middle4" />
+                                  <site name="middle_tip" pos="0 -0.012 -0.015" size="0.001" />
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                          <body name="ring1">
+                            <joint name="ring_1" pos="0.033 -0.0927 -0.0683" axis="0 1 0" limited="true" range="-0.785398163397 0.785398163397" />
+                            <geom mesh="ring1" />
+                            <body name="ring2">
+                              <joint name="ring_2" pos="0.0293 -0.0821 -0.0862" axis="-1 0 0" limited="true" range="0 1.57079632679" />
+                              <geom mesh="ring2" />
+                              <body name="ring3">
+                                <joint name="ring_3" pos="0.0301 -0.0859 -0.132" axis="-1 0 0" limited="true" range="0 1.91986217719" />
+                                <geom mesh="ring3" />
+                                <body name="ring4">
+                                  <joint name="ring_4" pos="0.0315 -0.0859 -0.154" axis="-1 0 0" limited="true" range="0 1.91986217719" />
+                                  <geom mesh="ring4" />
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                          <body name="pinky1">
+                            <joint name="pinky_1" pos="0.054 -0.0927 -0.0583" axis="0 1 0" limited="true" range="-0.785398163397 0.785398163397" />
+                            <geom mesh="pinky1" />
+                            <body name="pinky2">
+                              <joint name="pinky_2" pos="0.0574 -0.0821 -0.0762" axis="-1 0 0" limited="true" range="0 1.57079632679" />
+                              <geom mesh="pinky2" />
+                              <body name="pinky3">
+                                <joint name="pinky_3" pos="0.0525 -0.0859 -0.122" axis="-1 0 0" limited="true" range="0 1.91986217719" />
+                                <geom mesh="pinky3" />
+                                <body name="pinky4">
+                                  <joint name="pinky_4" pos="0.0525 -0.0859 -0.144" axis="-1 0 0" limited="true" range="0 1.91986217719" />
+                                  <geom mesh="pinky4" />
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                          <body name="thumbmcp">
+                            <joint name="thumb_mcp" pos="0.006 -0.092 -0.029" axis="-0.57 0 -0.82" limited="true" range="-2.96705972839 0" />
+                            <geom mesh="thumbmcp" />
+                            <body name="thumb2">
+                              <joint name="thumb_2" pos="-0.013 -0.100 -0.022" axis="0 1 0" limited="true" range="0 1.57079632679" />
+                              <geom mesh="thumb2" />
+                              <body name="thumb3">
+                                <joint name="thumb_3" pos="-0.034 -0.098 -0.063" axis="-0.47 -0.82 0.33" limited="true" range="0 1.91986217719" />
+                                <geom mesh="thumb3" />
+                                <body name="thumb4">
+                                  <joint name="thumb_4" pos="-0.047 -0.096 -0.081" axis="-0.48 -0.84 0.27" limited="true" range="0 1.91986217719" />
+                                  <geom mesh="thumb4" />
+                                  <site name="thumb_tip" pos="0 -0.012 -0.015" size="0.001" />
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="base" body2="index1" />
+    <exclude body1="index1" body2="index2" />
+    <exclude body1="index2" body2="index3" />
+    <exclude body1="index3" body2="index4" />
+    <exclude body1="base" body2="middle1" />
+    <exclude body1="middle1" body2="middle2" />
+    <exclude body1="middle2" body2="middle3" />
+    <exclude body1="middle3" body2="middle4" />
+    <exclude body1="base" body2="ring1" />
+    <exclude body1="ring1" body2="ring2" />
+    <exclude body1="ring2" body2="ring3" />
+    <exclude body1="ring3" body2="ring4" />
+    <exclude body1="base" body2="pinky1" />
+    <exclude body1="pinky1" body2="pinky2" />
+    <exclude body1="pinky2" body2="pinky3" />
+    <exclude body1="pinky3" body2="pinky4" />
+    <exclude body1="base" body2="thumbmcp" />
+    <exclude body1="thumbmcp" body2="thumb2" />
+    <exclude body1="thumb2" body2="thumb3" />
+    <exclude body1="thumb3" body2="thumb4" />
+  </contact>
+  <equality>
+    <joint joint1="index_3" joint2="index_4" polycoef="0 1 0 0 0" />
+    <joint joint1="middle_3" joint2="middle_4" polycoef="0 1 0 0 0" />
+    <joint joint1="ring_3" joint2="ring_4" polycoef="0 1 0 0 0" />
+    <joint joint1="pinky_3" joint2="pinky_4" polycoef="0 1 0 0 0" />
+    <joint joint1="thumb_3" joint2="thumb_4" polycoef="0 1 0 0 0" />
+  </equality>
+  <actuator>
+    <position name="index_1" joint="index_1" ctrllimited="true" ctrlrange="-0.785398163397 0.785398163397" kp="500" kv="100" />
+    <position name="index_2" joint="index_2" ctrllimited="true" ctrlrange="0 1.57079632679" kp="500" kv="100" />
+    <position name="index_3" joint="index_3" ctrllimited="true" ctrlrange="0 1.91986217719" kp="100" kv="100" />
+    <position name="middle_1" joint="middle_1" ctrllimited="true" ctrlrange="-0.785398163397 0.785398163397" kp="0.5" kv="0.1" />
+    <position name="middle_2" joint="middle_2" ctrllimited="true" ctrlrange="0 1.57079632679" kp="0.5" kv="0.1" />
+    <position name="middle_3" joint="middle_3" ctrllimited="true" ctrlrange="0 1.91986217719" kp="0.1" kv="0.1" />
+    <position name="ring_1" joint="ring_1" ctrllimited="true" ctrlrange="-0.785398163397 0.785398163397" kp="0.5" kv="0.1" />
+    <position name="ring_2" joint="ring_2" ctrllimited="true" ctrlrange="0 1.57079632679" kp="0.5" kv="0.1" />
+    <position name="ring_3" joint="ring_3" ctrllimited="true" ctrlrange="0 1.91986217719" kp="0.1" kv="0.1" />
+    <position name="pinky_1" joint="pinky_1" ctrllimited="true" ctrlrange="-0.785398163397 0.785398163397" kp="0.5" kv="0.1" />
+    <position name="pinky_2" joint="pinky_2" ctrllimited="true" ctrlrange="0 1.57079632679" kp="0.5" kv="0.1" />
+    <position name="pinky_3" joint="pinky_3" ctrllimited="true" ctrlrange="0 1.91986217719" kp="0.1" kv="0.1" />
+    <position name="thumb_mcp" joint="thumb_mcp" ctrllimited="true" ctrlrange="-0.785398163397 0.785398163397" kp="0.5" kv="0.1" />
+    <position name="thumb_2" joint="thumb_2" ctrllimited="true" ctrlrange="0 1.57079632679" kp="0.5" kv="0.1" />
+    <position name="thumb_3" joint="thumb_3" ctrllimited="true" ctrlrange="0 1.91986217719" kp="0.1" kv="0.1" />
+    <position class="fr3v2" name="fr3v2_joint1" joint="fr3v2_joint1" kp="4500" kv="450" forcerange="-87 87" />
+    <position class="fr3v2" name="fr3v2_joint2" joint="fr3v2_joint2" kp="4500" kv="450" forcerange="-87 87" />
+    <position class="fr3v2" name="fr3v2_joint3" joint="fr3v2_joint3" kp="3500" kv="350" forcerange="-87 87" />
+    <position class="fr3v2" name="fr3v2_joint4" joint="fr3v2_joint4" kp="3500" kv="350" forcerange="-87 87" />
+    <position class="fr3v2" name="fr3v2_joint5" joint="fr3v2_joint5" kp="2000" kv="200" forcerange="-12 12" />
+    <position class="fr3v2" name="fr3v2_joint6" joint="fr3v2_joint6" kp="2000" kv="200" forcerange="-12 12" />
+    <position class="fr3v2" name="fr3v2_joint7" joint="fr3v2_joint7" kp="2000" kv="200" forcerange="-12 12" />
+  </actuator>
+</mujoco>
+
