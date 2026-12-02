@@ -16,11 +16,12 @@ XML_PATH = (
     / "assets"
     / "jenga_with_hand.xml"
 )
-TARGET_BLOCK = 'b4_1'
+TARGET_BLOCK = 'b6_1'
 PUSH_SPEED = 0.05
+PUSH_Z_OFFSET = -0.006  # Raise push contact by 3 mm
 PULL_SPEED = 0.025
 INITIAL_GAP = 0.05
-MAX_FIRST_PUSH = 0.14
+MAX_FIRST_PUSH = 0.1
 MAX_PULL = 0.22
 GRIP_SETTLE_STEPS = 180
 GRIP_OPEN_STEPS = 70
@@ -144,7 +145,8 @@ def main():
     mujoco.mju_mulQuat(push_quat, rot, initial_quat)
     first_face = center - half_len*axis
     set_hand_at(model, data, qadr, dadr, index_anchor,
-                first_face - INITIAL_GAP*axis, push_quat)
+                first_face - INITIAL_GAP*axis + np.array([0., 0., PUSH_Z_OFFSET]), push_quat)
+    push_base_z = float(data.qpos[qadr+2])
     mid_geoms = finger_geoms(model, 'middle')
     idx_geoms = finger_geoms(model, 'index')
     thumb_geoms = finger_geoms(model, 'thumb')
@@ -173,9 +175,16 @@ def main():
                     print('First push safety limit reached; no middle-finger contact')
                     phase = 'done'
                 else:
+                    data.qpos[qadr+2] = push_base_z
+                    data.qpos[qadr+3:qadr+7] = push_quat
                     data.qvel[dadr:dadr+3] = axis*PUSH_SPEED
-                    data.qvel[dadr+3:dadr+6] = 0
+                    data.qvel[dadr+2:dadr+6] = 0
+                    mujoco.mj_forward(model, data)
                     mujoco.mj_step(model, data)
+                    data.qpos[qadr+2] = push_base_z
+                    data.qpos[qadr+3:qadr+7] = push_quat
+                    data.qvel[dadr+2:dadr+6] = 0
+                    mujoco.mj_forward(model, data)
                     distance += PUSH_SPEED*model.opt.timestep
             elif phase == 'open':
                 # Move hand clear of tower before changing finger pose.

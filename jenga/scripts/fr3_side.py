@@ -15,7 +15,7 @@ XML_PATH = (
     / "jenga_with_fr3.xml"
 )
 
-TARGET_BLOCK = "b1_3"
+TARGET_BLOCK = "b1_1"
 PREVIEW_ONLY = True
 STEP = 0.002
 POSTURE_GAIN = 0.0
